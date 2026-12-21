@@ -3,7 +3,7 @@ flowchart TD
     B --> C{Duplicate in current batch?}
     C -- Yes --> D[Record skipped duplicate]
     C -- No --> E[Queue task]
-    E --> F[Mock SAP / Outlook adapter]
+    E --> F[Mock ERP-WMS extract & Outlook adapter]
     F --> G[Local preview and structured log]
     G --> H{Task successful?}
     H -- Yes --> I[Mark mock complete]

@@ -1,6 +1,6 @@
 """Safe, local-only mock for the portfolio automation workflow.
 
-This example does not connect to SAP, Outlook, browsers, network shares, or email.
+This example does not connect to ERP, Outlook, browsers, network shares, or email.
 It reads synthetic rows and writes a local JSON execution log only.
 """
 from __future__ import annotations
@@ -21,15 +21,15 @@ LOGGER = logging.getLogger("portfolio.mock_runner")
 
 @dataclass(frozen=True)
 class TaskResult:
-    synthetic_order_key: str
+    synthetic_report_key: str
     result: str
     detail: str
     executed_at_utc: str
 
 class MockAdapter:
     """Stand-in only; it never invokes a real desktop application."""
-    def create_preview(self, synthetic_order_key: str) -> str:
-        return f"MOCK_PREVIEW_CREATED:{synthetic_order_key}"
+    def create_preview(self, synthetic_report_key: str) -> str:
+        return f"MOCK_PREVIEW_CREATED:{synthetic_report_key}"
 
 class Runner:
     def __init__(self, adapter: MockAdapter) -> None:
@@ -37,7 +37,7 @@ class Runner:
         self.seen_keys: set[str] = set()
 
     def process(self, row: dict[str, str]) -> TaskResult:
-        key = row["SyntheticOrderKey"].strip()
+        key = row["SyntheticReportKey"].strip()
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if not key:
             return TaskResult("", "REVIEW", "Missing synthetic key", now)
